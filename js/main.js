@@ -7,8 +7,8 @@ if (menuToggle && primaryMenu) {
     const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
     menuToggle.setAttribute("aria-expanded", String(!isExpanded));
     menuToggle.querySelector(".menu-toggle-label").textContent = isExpanded
-      ? "Menyunu aç"
-      : "Menyunu bağla";
+      ? "Open menu"
+      : "Close menu";
     primaryMenu.classList.toggle("is-open", !isExpanded);
   });
 }
