@@ -7,6 +7,7 @@
   <title>About | Duyghu Asgarzade</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/archery.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -26,11 +27,54 @@
     </nav>
   </header>
 
-  <main id="main" class="placeholder-page container">
-    <div>
-      <h1>About</h1>
-      <p>This page is a placeholder. More about me coming soon.</p>
-    </div>
+  <main id="main" class="archery-page container">
+    <header class="archery-intro">
+      <h1>About Me</h1>
+      <p>Take a shot at the target to discover a few facts about me.</p>
+    </header>
+
+    <section class="archery-game" aria-labelledby="game-title">
+      <div class="game-heading">
+        <h2 id="game-title">Ready, aim, learn!</h2>
+        <p class="arrows-counter">Arrows left: <span id="arrows-left">4</span></p>
+      </div>
+
+      <div class="archery-layout">
+        <div class="archery-range">
+          <div class="target-stage">
+            <button
+              class="target-board"
+              id="target-board"
+              type="button"
+              aria-label="Shoot an arrow at the target"
+              aria-describedby="game-status"
+            >
+              <span class="target-ring target-ring-outer" aria-hidden="true"></span>
+              <span class="target-ring target-ring-black" aria-hidden="true"></span>
+              <span class="target-ring target-ring-blue" aria-hidden="true"></span>
+              <span class="target-ring target-ring-red" aria-hidden="true"></span>
+              <span class="target-ring target-ring-gold" aria-hidden="true"></span>
+              <span class="landed-arrows" id="landed-arrows" aria-hidden="true"></span>
+            </button>
+            <svg class="bow-illustration" viewBox="0 0 72 100" aria-hidden="true" focusable="false">
+              <path class="bow-limb" d="M50 5 C14 24 14 76 50 95"/>
+              <path class="bow-string" d="M50 5 L50 95"/>
+              <path class="bow-grip" d="M32 44 L32 56"/>
+            </svg>
+          </div>
+          <button class="shoot-button" id="shoot-button" type="button">Shoot</button>
+        </div>
+
+        <aside class="facts-panel" aria-labelledby="facts-title">
+          <h2 id="facts-title">Facts about me</h2>
+          <ol class="fact-list" id="fact-list"></ol>
+        </aside>
+      </div>
+
+      <p class="game-status" id="game-status" aria-live="polite">Aim and shoot to reveal the first fact.</p>
+      <p class="game-complete" id="game-complete" role="status" hidden>All 4 arrows landed!</p>
+      <button class="play-again-button" id="play-again" type="button" hidden>Play again</button>
+    </section>
   </main>
 
   <footer class="site-footer">
